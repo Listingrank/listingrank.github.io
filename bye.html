@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-SDCYMJP1B9"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-SDCYMJP1B9');gtag('event','extension_uninstall');</script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sorry to see you go - ListingRank</title>
+<style>
+body{margin:0;font-family:Inter,Segoe UI,Arial,sans-serif;background:#f6f7fb;color:#111827;display:flex;min-height:100vh;align-items:center;justify-content:center;padding:20px;box-sizing:border-box}
+.c{background:#fff;border:1px solid #e5e7eb;border-radius:20px;max-width:520px;width:100%;padding:32px;box-shadow:0 20px 50px rgba(15,23,42,.08);text-align:center}
+.lg{width:56px;height:56px;margin:0 auto 14px}h1{font-size:24px;margin:0 0 8px}p{color:#4b5563;line-height:1.6;margin:0 0 18px}
+.r{display:flex;flex-direction:column;gap:8px;text-align:left;margin:0 0 16px}.r label{display:flex;gap:10px;align-items:center;border:1px solid #e5e7eb;border-radius:12px;padding:11px 14px;cursor:pointer;font-size:14.5px}.r label:hover{background:#f5f7ff}
+textarea{width:100%;box-sizing:border-box;border:1px solid #e5e7eb;border-radius:12px;padding:12px;font:inherit;min-height:70px;margin-bottom:14px}
+button,a.b{display:inline-block;background:linear-gradient(90deg,#4f46e5,#9333ea);color:#fff;border:0;border-radius:12px;padding:12px 22px;font:600 15px Inter,Arial,sans-serif;cursor:pointer;text-decoration:none}
+a.g{display:block;margin-top:14px;color:#4f46e5;font-size:14px}.ok{display:none;color:#065f46;background:#ecfdf5;border-radius:12px;padding:12px;margin-top:12px}
+</style>
+</head>
+<body>
+<div class="c">
+  <div class="lg"><svg viewBox="0 0 48 48" width="56" height="56"><rect width="48" height="48" rx="12" fill="#4F46E5"/><rect x="10" y="26" width="8" height="12" rx="2" fill="#fff" opacity=".55"/><rect x="20" y="19" width="8" height="19" rx="2" fill="#fff" opacity=".8"/><rect x="30" y="11" width="8" height="27" rx="2" fill="#fff"/></svg></div>
+  <h1>Sorry to see you go</h1>
+  <p>ListingRank has been removed from Chrome. Could you tell us why? It takes 5 seconds and helps us make it better.</p>
+  <form id="f">
+    <div class="r">
+      <label><input type="radio" name="why" value="not_useful"> It was not useful for me</label>
+      <label><input type="radio" name="why" value="slow"> It was slow or had errors</label>
+      <label><input type="radio" name="why" value="data_wrong"> The numbers did not look right</label>
+      <label><input type="radio" name="why" value="too_expensive"> The paid plans cost too much</label>
+      <label><input type="radio" name="why" value="other_tool"> I use another tool</label>
+      <label><input type="radio" name="why" value="other"> Something else</label>
+    </div>
+    <textarea id="t" placeholder="Anything else? (optional)" maxlength="300"></textarea>
+    <button type="submit">Send</button>
+  </form>
+  <div class="ok" id="ok">Thank you! Your answer was sent.</div>
+  <a class="g" href="https://chromewebstore.google.com/detail/bnjkalojhmnfndpmoodedjommfmddhdc">Changed your mind? Add ListingRank to Chrome again</a>
+</div>
+<script>
+// Gumnaam ginti: extension ka random install number (koi naam ya email nahi)
+var API = 'https://script.google.com/macros/s/AKfycbxtdShO0OVrjWPy3FIridY8J-VksL8ZMStii2aY5NL6bJA7F3w-PathvGqbQBgdMoci/exec';
+var u = (new URLSearchParams(location.search).get('u') || '').replace(/[^a-z0-9-]/gi, '').slice(0, 40);
+if (u) fetch(API + '?api=ping&e=uninstall&u=' + encodeURIComponent(u), { mode: 'no-cors' }).catch(function () {});
+document.getElementById('f').onsubmit = function (e) {
+  e.preventDefault();
+  var w = document.querySelector('input[name=why]:checked'), why = w ? w.value : 'none', txt = document.getElementById('t').value.trim();
+  try { gtag('event', 'uninstall_reason', { reason: why }); } catch (x) {}
+  fetch(API + '?api=byefb&u=' + encodeURIComponent(u) + '&why=' + encodeURIComponent(why) + '&t=' + encodeURIComponent(txt.slice(0, 300)), { mode: 'no-cors' }).catch(function () {});
+  this.style.display = 'none'; document.getElementById('ok').style.display = 'block';
+};
+</script>
+</body>
+</html>
