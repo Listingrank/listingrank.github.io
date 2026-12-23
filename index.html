@@ -11,6 +11,19 @@
 <meta name="description" content="See views, estimated sales, tags and full shop reports for any Etsy listing or shop. Free plan available.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='12' fill='%234F46E5'/%3E%3Crect x='10' y='26' width='8' height='12' rx='2' fill='%23fff' opacity='.55'/%3E%3Crect x='20' y='19' width='8' height='19' rx='2' fill='%23fff' opacity='.8'/%3E%3Crect x='30' y='11' width='8' height='27' rx='2' fill='%23fff'/%3E%3C/svg%3E">
 <style>html,body{margin:0;height:100%;background:#fff}iframe{border:0;width:100%;height:100%;display:block}</style>
+<!-- App ki tarah install (PWA) -->
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#4f46e5">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ListingRank">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<style>.inst{position:fixed;left:12px;right:12px;bottom:14px;z-index:9;display:none;align-items:center;gap:12px;background:#111827;color:#fff;border-radius:16px;padding:12px 12px 12px 14px;box-shadow:0 14px 40px rgba(0,0,0,.3);font:14px Inter,Segoe UI,Arial,sans-serif;max-width:520px;margin:0 auto}
+.inst img{width:40px;height:40px;border-radius:10px;flex:none}.inst div{flex:1;line-height:1.35}.inst b{display:block;font-size:15px}.inst small{color:#c7d2fe}
+.inst button{border:0;border-radius:10px;padding:10px 14px;font:600 14px Inter,Arial,sans-serif;cursor:pointer}.inst .go{background:#4f46e5;color:#fff}.inst .x{background:transparent;color:#9ca3af;padding:8px}
+</style>
 </head>
 <body>
 <iframe id="f" title="ListingRank" allow="clipboard-write"></iframe>
@@ -18,6 +31,28 @@
 // Website ka asal page Google Apps Script par hai; yahan sirf use poori screen par dikhate hain.
 var WEBAPP = 'https://script.google.com/macros/s/AKfycbxtdShO0OVrjWPy3FIridY8J-VksL8ZMStii2aY5NL6bJA7F3w-PathvGqbQBgdMoci/exec';
 document.getElementById('f').src = WEBAPP + location.search;
+</script>
+<div class="inst" id="inst"><img src="/icon-192.png" alt=""><div><b>Install ListingRank app</b><small id="instTxt">Open it from your home screen, like an app.</small></div><button class="go" id="instGo" type="button">Install</button><button class="x" id="instX" type="button" aria-label="Close">&times;</button></div>
+<script>
+// ---- App ki tarah install: Android par "Install" button, iPhone par tareeqa batao
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(function () {});
+(function () {
+  var box = document.getElementById('inst'), go = document.getElementById('instGo'), txt = document.getElementById('instTxt'), ev = null;
+  var standalone = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+  var hidden = function () { try { return localStorage.getItem('lrInstX') && Date.now() - Number(localStorage.getItem('lrInstX')) < 7 * 864e5; } catch (e) { return false; } };
+  if (standalone || hidden()) return;
+  var mobile = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
+  if (!mobile) return;   // sirf phone par
+  document.getElementById('instX').onclick = function () { box.style.display = 'none'; try { localStorage.setItem('lrInstX', Date.now()); } catch (e) {} };
+  window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); ev = e; box.style.display = 'flex'; });
+  go.onclick = function () {
+    if (!ev) return;
+    ev.prompt(); ev.userChoice.then(function (r) { try { gtag('event', 'app_install_' + r.outcome); } catch (x) {} box.style.display = 'none'; ev = null; });
+  };
+  var ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
+  if (ios) { txt.innerHTML = 'Tap <b style="display:inline">Share</b> then <b style="display:inline">Add to Home Screen</b>.'; go.style.display = 'none'; setTimeout(function () { box.style.display = 'flex'; }, 2500); }
+  window.addEventListener('appinstalled', function () { box.style.display = 'none'; try { gtag('event', 'app_installed'); } catch (x) {} });
+})();
 </script>
 </body>
 </html>
