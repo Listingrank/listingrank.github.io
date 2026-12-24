@@ -8,6 +8,13 @@
 if(['sign_up','login','mobile_add_to_chrome'].indexOf(d.lrEvent)<0)return;try{gtag('event',d.lrEvent,d.lrParams||{})}catch(x){}});</script>
 
 <meta charset="utf-8">
+<link rel="preconnect" href="https://script.google.com"><link rel="preconnect" href="https://script.googleusercontent.com"><link rel="dns-prefetch" href="https://lh3.googleusercontent.com"><link rel="preconnect" href="https://i.etsystatic.com">
+<style>#sp{position:fixed;inset:0;z-index:8;background:#f6f7fb;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;transition:opacity .25s}
+#sp.go{opacity:0;pointer-events:none}#sp img{width:72px;height:72px;border-radius:18px;box-shadow:0 10px 30px rgba(79,70,229,.3)}
+#sp b{font:800 22px Inter,Segoe UI,Arial,sans-serif;color:#111827}#sp i{width:120px;height:4px;border-radius:4px;background:#e0e7ff;overflow:hidden;position:relative}
+#sp i:after{content:'';position:absolute;inset:0;width:40%;background:#4f46e5;border-radius:4px;animation:spl 1s ease-in-out infinite}
+@keyframes spl{0%{transform:translateX(-100%)}100%{transform:translateX(260%)}}</style>
+
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ListingRank Dashboard</title>
 <!-- App ki tarah install (PWA) -->
@@ -27,17 +34,24 @@ if(['sign_up','login','mobile_add_to_chrome'].indexOf(d.lrEvent)<0)return;try{gt
 </head>
 <body>
 <div class="inst" id="inst"><img src="/icon-192.png" alt=""><div><b>Install ListingRank app</b><small id="instTxt">Open it from your home screen, like an app.</small></div><button class="go" id="instGo" type="button">Install</button><button class="x" id="instX" type="button" aria-label="Close">&times;</button></div>
+<div id="sp"><img src="/icon-192.png" alt=""><b>ListingRank</b><i></i></div>
 <iframe id="f" title="ListingRank Dashboard" allow="clipboard-write"></iframe>
 <script>
 var WEBAPP = 'https://script.google.com/macros/s/AKfycbxtdShO0OVrjWPy3FIridY8J-VksL8ZMStii2aY5NL6bJA7F3w-PathvGqbQBgdMoci/exec';
 var c = new URLSearchParams(location.search).get('c') || '';
 if (c) history.replaceState(null, '', location.pathname);
 function open_(u) { document.getElementById('f').src = u + '?app=1' + (c ? '&c=' + encodeURIComponent(c) : ''); }
-// website (index.html) wala hi web app link istemal karo, taake dono hamesha ek hi deployment par hon
+// Foran kholo: pichli dafa wala link yaad hai to wohi (index.html ka intezar nahi)
+var KNOWN = ''; try { KNOWN = localStorage.getItem('lrWebApp') || ''; } catch (e) {}
+var START = KNOWN || WEBAPP; open_(START);
+document.getElementById('f').addEventListener('load',function(){var s=document.getElementById('sp');if(s){s.className='go';setTimeout(function(){s.remove()},300)}});
+setTimeout(function(){var s=document.getElementById('sp');if(s){s.className='go';setTimeout(function(){s.remove()},300)}},9000);
+// peeche se dekh lo ke website wala link badla to nahi; badla ho to agli dafa (ya abhi) naya
 fetch('index.html', { cache: 'no-store' }).then(function (r) { return r.text(); }).then(function (t) {
   var m = t.match(/https:\/\/script\.google\.com\/macros\/s\/[^"'?\s]+\/exec/);
-  open_(m ? m[0] : WEBAPP);
-}).catch(function () { open_(WEBAPP); });
+  if (!m) return; try { localStorage.setItem('lrWebApp', m[0]); } catch (e) {}
+  if (m[0] !== START) open_(m[0]);
+}).catch(function () {});
 
 // ---- App ki tarah install: Android par "Install" button, iPhone par tareeqa batao
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(function () {});
