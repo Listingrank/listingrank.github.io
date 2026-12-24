@@ -71,5 +71,9 @@ if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').cat
   window.addEventListener('appinstalled', function () { box.style.display = 'none'; try { gtag('event', 'app_installed'); } catch (x) {} });
 })();
 </script>
+<script>// Phone ka Back: andar wale dashboard ko batao, app band na ho
+(function(){var depth=0;function bc(w,m){try{for(var i=0;i<w.frames.length;i++){w.frames[i].postMessage(m,'*');bc(w.frames[i],m)}}catch(x){}}
+window.addEventListener('message',function(e){var d=e.data||{};if(!d.lrNav||!/(\.googleusercontent\.com|script\.google\.com)$/.test(String(e.origin).replace(/^https:\/\//,'')))return;depth++;history.pushState({lr:depth},'')});
+window.addEventListener('popstate',function(){if(depth>0){depth--;bc(window,{lrBack:1})}});})();</script>
 </body>
 </html>
